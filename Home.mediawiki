@@ -76,7 +76,7 @@ Before start make sure to add the correct IP in the listen_addresses parameter
 
  [Install]
  WantedBy=multi-user.target
- 
+
  [Unit]
  Description=run PostgreSQL instance %I
  After=network.target
@@ -85,17 +85,17 @@ Before start make sure to add the correct IP in the listen_addresses parameter
  User=postgres
  Group=postgres
  TimeoutSec=120
- Type=forking 
+ Type=forking
  
  EnvironmentFile=/etc/pg.%I
- 
  SyslogIdentifier=postgres-%I 
-
+ 
  ExecStart=/data/PostgreSQL/9.3/bin/pg_ctl -s -D ${PGDATA} start -w -t 120
  ExecReload=/data/PostgreSQL/9.3/bin/pg_ctl -s -D ${PGDATA} reload
  ExecStop=/data/PostgreSQL/9.3/bin/pg_ctl -s -D ${PGDATA} stop -m fast
  
  OOMScoreAdjust=-200
+
 
 '''2. Criar o arquivo de definição /etc/pg.prod/dev'''
 

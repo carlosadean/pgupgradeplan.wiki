@@ -98,13 +98,17 @@ Before start make sure to add the correct IP in the listen_addresses parameter
 '''Criar o arquivo /etc/pg.prod'''
 
  PGPORT=5432
- PGLIB=/data/PostgreSQL/9.3/lib
+ PGVERSION=9.2
+ PGBASE=/data/PostgreSQL/9.2
+ PGLIB=/data/PostgreSQL/9.2/lib
+ PGBIN=/data/PostgreSQL/9.2/bin
+ PGDATA=/data/PostgreSQL/9.2/data
+ PGLOCALEDIR=/data/PostgreSQL/9.2/share/postgresql
  PGUSER=postgres
  PGDATABASE=postgres
- PGBASE=/data/PostgreSQL/9.3
- PGLOCALEDIR=/data/PostgreSQL/9.3/share/locale
- PGDATA=/data/PostgreSQL/9.3/data
- PGBIN=/data/PostgreSQL/9.3/bin
+ LD_LIBRARY_PATH=/data/PostgreSQL/9.2/lib
+ C_INCLUDE_PATH=/data/PostgreSQL/9.2/include
+ PATH=$PATH:/data/PostgreSQL/9.2/bin
 
 OBS: Note que é possível criar outra instância local, basta apontar outra localidade e porta, ver exemplo abaixo:
 

@@ -16,6 +16,24 @@ Para os testes foram utilizadas duas VMs iguais, simulando um ambiente com uma q
 * ajustes no SO
 * setar as variáveis
 
+=== Variáveis de ambiente ===
+
+Adicionar as variáveis de ambiente no arquivo /etc/profile.d/postgres.sh ou ~/.bashrc
+
+ export PGVERSION=9.2
+ export PGBASE=/data/PostgreSQL/$PGVERSION
+ export PGDATA=$PGBASE/data
+ export PGBIN=$PGBASE/bin
+ export PGUSER=postgres
+ export PGDATABASE=postgres
+ export PGLOCALEDIR=$PGBASE/share/postgresql
+ export LD_LIBRARY_PATH=$PGBASE/lib
+ export C_INCLUDE_PATH=$PGBASE/include
+ export PATH=$PATH:$PGBASE/bin
+
+Caso haja mudança de versão basta alterar a primeira variável `PGVERSION`
+
+
 === Download e instalação ===
 
  curl -O https://ftp.postgresql.org/pub/source/v9.2.24/postgresql-9.2.24.tar.bz2

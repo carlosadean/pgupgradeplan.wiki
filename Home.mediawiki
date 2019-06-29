@@ -57,6 +57,10 @@ Caso haja mudança de versão basta alterar a primeira variável `PGVERSION`
 
 === Inicialização do sgbd  (master) ===
 
+'''OBS:''' caso esteja realizando a instalação do slave, você NÃO deve inicializá-lo. 
+
+Veja isso antes https://github.com/carlosadean/pgupgradeplan/wiki#configura%C3%A7%C3%A3o-no-slave
+
 Before start make sure to add the correct IP in the listen_addresses parameter
 
  pg_ctl start

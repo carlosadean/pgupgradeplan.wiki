@@ -224,6 +224,11 @@ Adicionar entrada no arquivo pg_hba.conf, o IP deve ser o IP do slave.
 '''OBS:''' 
 ''configurações de replicação no arquivo postgresql.conf já estão em https://github.com/carlosadean/pgdbaconf/blob/master/postgresql-9.2.conf-WebApp.patch'' 
 
+ cd $PGDATA
+ curl -O https://raw.githubusercontent.com/carlosadean/pgdbaconf/master/postgresql-9.2.conf-WebApp.patch
+ cp postgresql.conf postgresql.conf.original
+ patch postgresql.conf < pgdbaconf/postgresql-9.2.conf-WebApp.patch
+
 === Configuração no slave ===
 
 Antes de continuar faça o procediment de instalação, configuração e criação iniciando em "download e instalação".

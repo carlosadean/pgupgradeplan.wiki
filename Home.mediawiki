@@ -252,7 +252,7 @@ Use o vim ou outro editor para criar o arquivo recovery.conf com o conteúdo aba
 
 === Replicação inicial com rsync ===
 
-A cópia é feita 'a quente', ou seja, com o master sendo executado e o slave parado. Efetue a replicação inicial com os comandos abaixo.
+A cópia é feita 'a quente', ou seja, com o master sendo executado e o slave parado. Efetue a replicação inicial com os comandos abaixo a partir do master.
 
  psql -c "SELECT pg_start_backup('initial_backup');"
  rsync -cva --inplace --exclude=pg_hba.conf* --exclude=postgresql.pid --exclude=postgresql.conf* --exclude=postmaster.opts --exclude=postmaster.pid --exclude=*pg_xlog* $PGDATA slave:$PGBASE/

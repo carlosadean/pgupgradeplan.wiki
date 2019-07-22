@@ -547,4 +547,4 @@ A solução que vejo é montar um diretório via NFS, ou outro protocolo, db6:/d
 
 Links com dicas para troubleshotting
 
-[https://xtupleuniversity.xtuple.com](https://xtupleuniversity.xtuple.com/library/articles/how-set-log-shipping-replication)
+https://xtupleuniversity.xtuple.com/library/articles/how-set-log-shipping-replication

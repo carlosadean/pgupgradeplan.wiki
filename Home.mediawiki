@@ -542,3 +542,9 @@ Como tive que adotar o uso do parâmetro --link no pg_upgrade, haja vista que n�
 Hoje tenho 15TB de 23TB ocupados no /data, nos testes que fiz o resultado foi que o novo 'data' ocupa 43% do tamanho do antigo. Traduzindo isso pra minha realidade seriam 6TB do novo + 15TB do antigo, que não poderá ser apagado devido o uso do --link, então minha base ficaria com um total de 21TB, se essa proporção se mantiver isso deixará o servidor quase sem espaço no /data.
 
 A solução que vejo é montar um diretório via NFS, ou outro protocolo, db6:/data/PostgreSQL/11/data -> db4:/data/PostgreSQL/11/data, fazer o upgrade nela, remover o data da 9.2. Por fim, desmontar o data da 11 e remontar em db4:/data/PostgreSQL/11/data_new, executar o rsync de db4:/data/PostgreSQL/11/data_new -> db4:/data/PostgreSQL/11/data, inicializar o novo cluster.
+
+----
+
+Links com dicas para troubleshotting
+
+[https://xtupleuniversity.xtuple.com](https://xtupleuniversity.xtuple.com/library/articles/how-set-log-shipping-replication)

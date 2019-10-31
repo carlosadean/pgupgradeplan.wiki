@@ -342,13 +342,21 @@ Neste caso estou usando a versão 11.5
  curl -O https://ftp.postgresql.org/pub/source/v11.5/postgresql-11.5.tar.bz2
  tar jxf postgresql-11.5.tar.bz2
  cd postgresql-11.5
- ./configure --prefix=$PGBASE_NEW
- make -j 4
+ ./configure --prefix=$PGBASE_NEW --with-python --with-openssl --with-pam --with-ldap --with-systemd 
+ make
+ make all
+ make world
  make install
+ make install-docs
+ make install-world
 
 === Adicionar o lib da nova instalação no 'library path' ===
 
  export LD_LIBRARY_PATH=$PGBASE_NEW/lib:$LD_LIBRARY_PATH
+
+=== Adicionar a documentação man ===
+
+ export MANPATH=$PGBASE_NEW/share/man:$MANPATH
 
 === Inicializar o novo cluster (não fazer no caso do slave) ===
 

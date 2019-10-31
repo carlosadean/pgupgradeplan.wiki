@@ -318,7 +318,7 @@ No slave execute o comando abaixo e vá no master crie ou exclua alguma tabela e
 * ainda falando sobre o --link, em testes o novo 'data' linkado ocupará mais 43% de disco, ou seja
 
 === Variáveis de ambiente para nova instalação ===
-
+ 
  export PGBASE_NEW=/data/PostgreSQL/11.5
  export PGDATA_NEW=/data/PostgreSQL/11.5/data
  export PATH=$PGBASE_NEW/bin:$PATH

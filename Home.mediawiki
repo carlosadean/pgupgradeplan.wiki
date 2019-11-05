@@ -169,6 +169,7 @@ Não executar o comando abaixo se tratar de upgrade! As funções serão replica
 ==== pg_healpix ====
 Em caso de instalação em nova versão esteja certo de que tudo esteja nas variáveis de ambiente.
 
+ cd $PGBASE/src
  curl -O https://codeload.github.com/segasai/pg_healpix/zip/master
  mv -v master pg_healpix.zip
  unzip pg_healpix.zip
@@ -178,7 +179,40 @@ Em caso de instalação em nova versão esteja certo de que tudo esteja nas vari
 
 '''OBS:'''
 ''essa última etapa não se aplica no slave, já que ele recebe essas funções do master e não permite escrita direta''
- 
+
+==== pg_sphere ==== 
+
+ cd $PGBASE/src
+ curl -O https://codeload.github.com/pgsphere/pgsphere/zip/master
+ mv -v master pg_sphere.zip
+ unzip pg_sphere.zip
+ cd pgsphere-master
+ gmake USE_PGXS=1 PG_CONFIG=$PGBASE_NEW/bin/pg_config
+ gmake USE_PGXS=1 PG_CONFIG=$PGBASE_NEW/bin/pg_config install
+ psql -c "CREATE EXTENSION pg_sphere;" <database>
+
+==== oracle_fdw ====
+
+ curl -O https://codeload.github.com/laurenz/oracle_fdw/zip/master
+ mv master oracle_fdw.zip
+ unzip oracle_fdw.zip
+ make
+ cd oracle_fdw-master/
+ make
+ make install
+
+OBS: o módulo oracle_fdw requer o pacote cx_oracle-5.1.1-2 para compilar
+basta instalar com o eups.
+
+===== instalando o cx_oracle com EUPS =====
+
+Assumindo que o EUPS já está instalado...
+
+ source ~/eups/linea_eups_setup.sh
+ eups distrib install -v cx_oracle 5.1.1+2
+ setup -v oracleclient
+
+
 ==== Testando os módulos ====
 
 Se se tratar de slave, favor pular PARA a etapa "configuração no slave"
@@ -390,9 +424,13 @@ Pare as instâncias caso estejam sendo executadas.
 Ou 
  $PGBASE_NEW/bin/pg_ctl -D $PGDATA_NEW stop
 
-Execute testes com o upgrade (com dry-run)
+Execute testes com o upgrade dry-run com a opção -c
 
  $PGBASE_NEW/bin/pg_upgrade -c --old-bindir=$PGBASE/bin --new-bindir=$PGBASE_NEW/bin --old-datadir=$PGDATA --new-datadir=$PGDATA_NEW
+
+Esta linha abaixo executa o upgrade utilizando 24 threads e linkando inves de copiar os dados (para valer remova a opção -c)
+
+ pg_upgrade --jobs 24 --link --check --old-bindir=$PGBASE/bin --new-bindir=$PGBASE_NEW/bin --old-datadir=$PGDATA --new-datadir=$PGDATA_NEW
  
 '''ATENÇÃO:'''
 

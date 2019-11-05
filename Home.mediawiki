@@ -413,8 +413,12 @@ Como estamos usando um local diferente do padrão e os scripts instaladores dos 
 * q3c
 * pg_healpix
 * pg_sphere
+* oracle_fdw
  
-Ver documentação de cada módulo.
+OBS: 
+ - o módulo oracle_fdw precisa da biblioteca oracleclient-11.2.0.3.0+1
+   que pode ser instalado com o EUPS e que deve estar SETADA antes de iniciar
+   o processo de upgrade.
 
 === Realizando o upgrade (NÃO se aplica ao slave, a este somente o 'rsync macetoso') ===
 

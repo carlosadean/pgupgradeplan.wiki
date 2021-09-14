@@ -1,6 +1,6 @@
 = Ambiente de testes =
 
-Documento que descreve a criação de um ambiente de testes para realização do upgrade de versão do PostgreSQL 9.2.24 > 11.5.
+Documento que descreve a criação de um ambiente de testes para realização do upgrade de versão do PostgreSQL 9.2.24 > 13.4.
 
 Os passos a seguir descrevem da instalação e configuração do ambiente de testes, incluindo a replicação de dados master > slave e também o upgrade de versão em ambas as instâncias.
 
@@ -328,14 +328,14 @@ No slave execute o comando abaixo e vá no master crie ou exclua alguma tabela e
 
 * A atual versão 9.2.24 não é mais suportada desde Nov/2017. Além disso, importantes melhorias de performance estão disponíveis nas versão mais atuais tal como indexação e consultas em paralelas, views materializadas (materialized views), dump em paralelo, replicação lógica, etc.
 
-'''A nova versão 11.5 a ser instalada funciona com as aplicações atuais?'''
+'''A nova versão 13.4 a ser instalada funciona com as aplicações atuais?'''
 * Sim. Nos testes que realizei utilizando a mesma versão de python e suas bibliotecas não encontrei problemas de conexão
 
 '''Algum impacto no funcionamento dos sistemas?'''
 * Não.
 
 '''Os módulos utilizados funcionam com a nova versão? (e.g: q3c, pg_healpix, etc)'''
-* Sim. Tanto o q3c quanto o pg_healpix e o pg_sphere funcionam na mais nova versão 11.5, segundo seus desenvolvedores.
+* Sim. Tanto o q3c quanto o pg_healpix e o pg_sphere funcionam na mais nova versão 13.4, segundo seus desenvolvedores.
 
 '''Precisa de uma parada para realizar o upgrade?'''
 * É necessária uma janela de 12hs para o banco de catálogos e banco administrativo
@@ -353,8 +353,8 @@ No slave execute o comando abaixo e vá no master crie ou exclua alguma tabela e
 
 === Variáveis de ambiente para nova instalação ===
  
- export PGBASE_NEW=/data/PostgreSQL/11.5
- export PGDATA_NEW=/data/PostgreSQL/11.5/data
+ export PGBASE_NEW=/data/PostgreSQL/13.4
+ export PGDATA_NEW=/data/PostgreSQL/13.4/data
  export PATH=$PGBASE_NEW/bin:$PATH
  export LD_LIBRARY_PATH=$PGBASE_NEW/lib:$LD_LIBRARY_PATH
  
@@ -371,11 +371,11 @@ Antes de realizar o upgrade pare o banco de dados no master e no slave, sempre n
 
 === Download e instalação da nova versão ===
 
-Neste caso estou usando a versão 11.5
+Neste caso estou usando a versão 13.4
 
- curl -O https://ftp.postgresql.org/pub/source/v11.5/postgresql-11.5.tar.bz2
- tar jxf postgresql-11.5.tar.bz2
- cd postgresql-11.5
+ curl -O https://ftp.postgresql.org/pub/source/v13.4/postgresql-13.4.tar.bz2
+ tar jxf postgresql-13.4.tar.bz2
+ cd postgresql-13.4
  ./configure --prefix=$PGBASE_NEW --with-python --with-openssl --with-pam --with-ldap --with-systemd 
  make
  make all
@@ -453,7 +453,7 @@ Execute o upgrade (sem dry-run, SEM '--link' e COM o '--jobs'), ou seja, pra val
  
  git clone https://github.com/carlosadean/pgdbaconf.git OU curl -O https://github.com/carlosadean/pgdbaconf/archive/master.zip
  cp postgresql.conf postgresql.conf-original
- patch postgresql.conf < pgdbaconf/postgresql-11.5.conf-WebApp.patch   # add the correct IP in the listen_addresses parameter
+ patch postgresql.conf < pgdbaconf/postgresql-13.4.conf-WebApp.patch   # add the correct IP in the listen_addresses parameter
  rm -rf pgdbaconf
  
 Abra os arquivos postgresql.conf e pg_hba.conf lado a lado e faça as comparações (ver método de automatizar isso)

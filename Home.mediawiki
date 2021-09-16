@@ -175,7 +175,7 @@ Em caso de instalação em nova versão esteja certo de que tudo esteja nas vari
  unzip pg_healpix.zip
  cd pg_healpix-master/
  make && make install
- $PGBASE_NEW/bin/psql -c "\i pg_healpix.sql"              
+ psql -c "CREATE EXTENSION pg_healpix;"
 
 '''OBS:'''
 ''essa última etapa não se aplica no slave, já que ele recebe essas funções do master e não permite escrita direta''
@@ -187,8 +187,8 @@ Em caso de instalação em nova versão esteja certo de que tudo esteja nas vari
  mv -v master pg_sphere.zip
  unzip pg_sphere.zip
  cd pgsphere-master
- gmake USE_PGXS=1 PG_CONFIG=$PGBASE_NEW/bin/pg_config
- gmake USE_PGXS=1 PG_CONFIG=$PGBASE_NEW/bin/pg_config install
+ gmake USE_PGXS=1 PG_CONFIG=$PGBASE/bin/pg_config
+ gmake USE_PGXS=1 PG_CONFIG=$PGBASE/bin/pg_config install
  psql -c "CREATE EXTENSION pg_sphere;" <database>
 
 ==== oracle_fdw ====
@@ -196,7 +196,6 @@ Em caso de instalação em nova versão esteja certo de que tudo esteja nas vari
  curl -O https://codeload.github.com/laurenz/oracle_fdw/zip/master
  mv master oracle_fdw.zip
  unzip oracle_fdw.zip
- make
  cd oracle_fdw-master/
  make
  make install

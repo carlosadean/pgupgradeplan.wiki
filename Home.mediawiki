@@ -395,10 +395,9 @@ Neste caso estou usando a versão 13.4
 === Inicializar o novo cluster (não fazer no caso do slave) ===
 
 Tenha certeza de que o antigo NÃO está sendo executado, ou está em porta diferente!
-
 É opcional e pode pular para a instalação dos módulos externos.
 
- initdb --locale=en_US.UTF-8 -U postgres --pgdata=$PGDATA_NEW --pwprompt
+ $PGBASE_NEW/bin/initdb --locale=en_US.UTF-8 -U postgres --pgdata=$PGDATA_NEW --pwprompt
  
 === Download e instalação dos módulos externos ===
 

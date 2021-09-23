@@ -514,6 +514,21 @@ Inicialize o slave ANTES DO MASTER e tenha certeza de que tudo funciona e que n�
 ----
 == Issues e anotações diversas ==
 
+----
+
+Upgrade 9.2.1 > 13.4
+
+Problema 1
+
+Erro: Ao simular o upgrade 9.2 > 13.4 ocorreram erros relacionados às extentões instaladas.
+Solução: remover todas as extensões não utilizadas da antiga versão, instalar na nova versão todas as extensões que ficarem.
+
+Problema 2
+Erro: could not load library "$libdir/pg_sphere": ERROR:  could not access file "$libdir/pg_sphere": No such file or directory
+Solução: além de remover a extensão com DROP EXTENSION pg_sphere, foi necessário apagar todas as functions existentes. O que pode ser feito a partir do arquivo pg_sphere.sql (use shell script para adequar o arquivo).
+
+----
+
 No slave  na versão 11 após o rsync inicializei o banco e ele ficou num modo de espera, como se pode ver abaixo:
 
  $PGBASE_NEW/bin/pg_ctl -D $PGDATA_NEW start

@@ -322,11 +322,11 @@ No slave execute o comando abaixo e vá no master crie ou exclua alguma tabela e
 ```
 ### Importantes considerações sobre a replicação
 
-# O slave funciona em modo somente-leitura, ou seja, permite queries de consulta;
-# Há um atraso na replicação, portanto, grandes volumes de dados ingeridos no master podem não aparecer de pronto no slave;
-# Na hora de iniciar/parar a sequência deve ser: stop: Master->Slave, start: Slave->Master - isso evita que o slave fique desatualizado com relação ao master;
-# Em caso de problemas de sincronia, refaça a partir da etapa "replicação inicial com rsync";
-# Para tornar o Slave em Master basta remover o arquivo /tmp/pg_failover.trigger, automaticamente ele habilita o modo leitura-escrita;
+ * O slave funciona em modo somente-leitura, ou seja, permite queries de consulta;
+ * Há um atraso na replicação, portanto, grandes volumes de dados ingeridos no master podem não aparecer de pronto no slave;
+ * Na hora de iniciar/parar a sequência deve ser: stop: Master->Slave, start: Slave->Master - isso evita que o slave fique desatualizado com relação ao master;
+ * Em caso de problemas de sincronia, refaça a partir da etapa "replicação inicial com rsync";
+ * Para tornar o Slave em Master basta remover o arquivo /tmp/pg_failover.trigger, automaticamente ele habilita o modo leitura-escrita;
 
 ## Upgrade de versão
 
